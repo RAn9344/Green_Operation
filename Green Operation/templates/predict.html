@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Downtime</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 Downtime Prediction</h1>
+
+        <form method="POST">
+            {% for col in columns %}
+                <label>{{ col }}</label>
+                <input type="text" name="{{ col }}" required>
+            {% endfor %}
+
+            <button type="submit" class="btn">Predict</button>
+        </form>
+
+        {% if prediction_result %}
+            <h2>Prediction Result: <span class="result">{{ prediction_result }}</span></h2>
+        {% endif %}
+
+        <a href="/" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

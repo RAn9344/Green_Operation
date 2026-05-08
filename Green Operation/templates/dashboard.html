@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Downtime Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Downtime Dashboard</h1>
+
+        <h3>Total Records: {{ total_rows }}</h3>
+
+        <h2>Shift-wise Records</h2>
+        <ul>
+            {% for shift, count in shift_counts.items() %}
+                <li><b>{{ shift }}</b> : {{ count }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Downtime / Status Distribution</h2>
+        <ul>
+            {% for status, count in downtime_counts.items() %}
+                <li><b>{{ status }}</b> : {{ count }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>
